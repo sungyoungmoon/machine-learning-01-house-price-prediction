@@ -20,10 +20,14 @@ Read this first when coming back to the project.
 | 4 | `step4_better_model.py` | ✅ done |
 | 5 | `step5_app.py` (web app) | ✅ done |
 
-**Still to do:**
+Moved on to project 2 on 2026-12-09.
+
+**Optional extras, if I come back:**
 1. Fill in the score log in `README.md` (v1, v2, v3 are empty; numbers are below).
-2. Try at least one experiment from `README.md` ("Try this").
-3. Mark project 1 as done in the main `ml-practice/README.md`, then start project 2.
+2. Try an experiment from `README.md` ("Try this").
+3. Fix the "small cheat" in step 3: pick the best depth with a **validation set**, not the test set.
+4. Cleaning experiment: remove the 992 capped prices, retrain, and compare the error.
+5. Put the app online with Streamlit Community Cloud (free, deploys from this GitHub repo).
 
 ## Results
 
@@ -80,6 +84,37 @@ people per home 13.8%, house age 5.5%, rooms 4.4%, population 3.1%, bedrooms 3.0
 - **Train once, use many times:** train (slow), save to a file, then load and predict (fast).
 - **Drift:** the world changes (this data is from 1990), so check the error over time and retrain when it grows.
 
+**What an ML engineer does**
+1. Understand the problem: what to guess, and what counts as "good".
+2. Get the data.
+3. Clean the data.
+4. Try models and lower the mistake (the core loop).
+5. Ship it, so people can use it (like the step 5 app).
+6. Watch it and retrain when the mistake grows.
+- The data steps often take the most time. A lower mistake isn't the only goal:
+  speed, cost, file size and being easy to explain matter too.
+
+**Getting data**
+- Most common at a job: the company's own database (asked for with **SQL**).
+- Also: public datasets (scikit-learn, Kaggle, Hugging Face), APIs, people labeling data by hand, logs and sensors.
+
+**Cleaning data**
+- Usual problems: empty cells, duplicates, impossible values, extreme values,
+  wrong formats (price stored as text), the same thing written differently, capped values.
+- Golden rule: **look before you clean.** A strange value may be a mistake, or real and important.
+- This dataset (checked): 0 empty cells, 0 duplicates, but 992 prices capped at $500,000,
+  1,273 house ages capped at 52, 37 areas with more than 10 people per home,
+  69 areas with more than 20 rooms per home.
+
+**Splitting data**
+- 80/20 is the usual start. Small data: 70/30. Huge data: 98/2 or 99/1.
+  The test set just has to be big enough to trust.
+- Better: 3 groups. **Train** (study), **validation** (pick settings), **test** (one final grade at the very end).
+- Small data: **cross-validation** (5 parts, take turns being the test, average the scores).
+- Data over time: train on the past, test on the future, and don't shuffle.
+- Same person many times: keep each person entirely in train or entirely in test.
+- Rare answers (like fraud): **stratify**, so each group keeps the same share.
+
 ## The app (step 5)
 
 - Run: `streamlit run step5_app.py`, which opens in the browser. Press Ctrl + C in Terminal to stop.
@@ -87,6 +122,7 @@ people per home 13.8%, house age 5.5%, rooms 4.4%, population 3.1%, bedrooms 3.0
 - Shows the model's guess, the lazy guess, and the typical error ($32,784).
 - The model trains once when the app starts (`@st.cache_resource`), then every guess is instant.
 - Limits: 1990 prices, and it never guesses above $500,000 (the data was capped there).
+- The code is on GitHub, but it isn't a live website yet. `localhost:8501` only works on this Mac.
 - Example at $40,000 income: San Francisco $244,355, Santa Monica $247,708, Sacramento $116,921.
   Open question: San Diego comes out low (~$145,000). Why?
 
