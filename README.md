@@ -14,6 +14,7 @@ First project in my hands-on ML path: **machine learning → deep learning → f
 | 2 | `step2_first_model.py` | Train vs. test split, baseline, measuring error |
 | 3 | `step3_overfitting.py` | **Overfitting**, shown with a chart |
 | 4 | `step4_better_model.py` | Random forest, comparing models in one table |
+| 5 | `step5_app.py` | Ship it: a web app where you move sliders and the model guesses a price |
 
 ![Overfitting chart: train error keeps falling, test error stops improving](overfitting.png)
 
@@ -24,6 +25,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python step1_look_at_data.py     # then step 2, 3, 4
+streamlit run step5_app.py       # the app: opens in your browser, Ctrl + C to stop
 ```
 
 ## Score log
